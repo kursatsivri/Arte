@@ -1,0 +1,5 @@
+.DS_Store
+
+# Ham marka dosyaları (siteye gereken web sürümleri assets/ içinde)
+/*.png
+/arte items/

@@ -6,21 +6,24 @@ Marka adı her yerde **arte.7** diye, küçük harfle, noktalı ve 7'li yazılı
 
 ## Renk paleti
 
-Yalnızca bu üç renk kullanılır. Turuncu ve mor yoktur.
+Yalnızca bu dört renk kullanılır. Turuncu ve mor yoktur.
 
 | Token | Renk | Kullanım |
 |---|---|---|
 | `--color-primary` | `#120A8F` | Ana renk: koyu mavi. Zemin, butonlar, vurgular |
 | `--color-ink` | `#0E0C24` | En koyu ton: ikincil zemin, kartlar, metin (açık zeminde) |
 | `--color-paper` | `#F7F6F2` | Kırık beyaz: metin (koyu zeminde), açık zemin |
+| `--color-accent` | `#3D5AFE` | Elektrik mavisi: yalnızca küçük vurgular. Hover, aktif durum, ince çizgi, ışık parlaması, buton zemini |
 
-- Ara tonlar gerekirse yeni renk eklenmez. Bu üç rengin opaklığı değiştirilir, örneğin `rgb(247 246 242 / 0.7)` ile ikincil metin yazılır.
+- Ara tonlar gerekirse yeni renk eklenmez. Bu dört rengin opaklığı değiştirilir, örneğin `rgb(247 246 242 / 0.7)` ile ikincil metin yazılır.
+- Elektrik mavisi büyük alanlarda ve metin rengi olarak kullanılmaz: koyu mavi zeminde kontrastı yetmez. Üzerine kırık beyaz metin yazılabilir (4.7:1).
 - Hissiyat güven verici olmalı: koyu mavi bir arayüz.
 - Erişilebilirlik: metin ile zemin arasındaki kontrast en az WCAG AA (normal metinde 4.5:1) olmalı. Hover, focus, active ve disabled durumları her etkileşimli öğede görünür olmalı.
 
 ## Tipografi
 
-- Font: **Inter**. Sitedeki bütün metinlerde tek font budur.
+- Font: **Inter**. Sitedeki bütün metinler Inter ile yazılır.
+- Tek istisna, vurgu fontu **TAN Meringue** (`assets/fonts/tan-meringue.ttf`): yalnızca hero başlığındaki vurgu kelimelerinde ("Yeni Çağ.") kullanılır.
 - Başlıklar kalın (600 ve 700), gövde metni normal (400).
 - Örnek hiyerarşi: büyük başlık "Dijital Tasarımda Yeni Çağ.", alt başlık "Yapay Zekâ ile Yeni Video Tasarımları", küçük etiket ve not metni.
 - `arte.7` yazı logosu bir font değil, görseldir. Logo dosyası olarak kullanılır.

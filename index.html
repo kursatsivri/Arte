@@ -1,115 +1,216 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>arte.7 — Yaratıcı Tasarım ve Dijital İletişim Ajansı</title>
-  <meta name="description" content="arte.7 ile markanızın hikâyesini kurumsal kimlik, sosyal medya, fotoğraf ve video prodüksiyonu, dijital pazarlama ve web tasarımıyla anlatın.">
+  <meta name="description" content="arte.7; kurumsal kimlik, sosyal medya, video prodüksiyon, dijital pazarlama ve web tasarımını tek ekipte yapan yaratıcı ajans.">
+  <meta name="theme-color" content="#0E0C24">
   <link rel="icon" href="assets/logo/favicon.png">
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/main.js" defer></script>
+  <link rel="preload" href="assets/fonts/tan-meringue.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/site-nav.css">
+  <link rel="stylesheet" href="css/helix-ribbon-hero.css">
+  <link rel="stylesheet" href="css/folder-lookbook.css">
+  <link rel="stylesheet" href="css/team.css">
+  <script type="importmap">
+    { "imports": { "three": "./js/vendor/three/three.module.min.js", "three/addons/": "./js/vendor/three/addons/" } }
+  </script>
+  <style>
+    @font-face { font-family: Inter; src: url(assets/fonts/inter-latin.woff2) format("woff2"); font-weight: 100 900; font-display: swap;
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: Inter; src: url(assets/fonts/inter-latin-ext.woff2) format("woff2"); font-weight: 100 900; font-display: swap;
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+    @font-face { font-family: "TAN Meringue"; src: url(assets/fonts/tan-meringue.ttf) format("truetype"); font-weight: 400; font-display: swap; }
+    :root { --color-primary: #120A8F; --color-ink: #0E0C24; --color-paper: #F7F6F2; --color-accent: #3D5AFE; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, system-ui, sans-serif; background: var(--color-ink); color: var(--color-paper); -webkit-font-smoothing: antialiased; }
+    .skip { position: fixed; left: 16px; top: -64px; z-index: 70; padding: 12px 16px; border-radius: 8px; background: var(--color-paper); color: var(--color-ink); font-weight: 600; text-decoration: none; }
+    .skip:focus { top: 16px; }
+
+    /* Logo girişi (js/logo-reveal.js): sayfanın üstünde sabit bir katman. Logo parlayınca hero'daki imzaya uçar,
+       logonun çevresinden bir pencere açılır ve altındaki hero görünür. Giriş sürerken sayfa kaymaz, başlık gizlidir. */
+    .intro { position: fixed; inset: 0; z-index: 80; background: var(--color-ink); }
+    .intro.leaving { background: transparent; pointer-events: none; } /* zemini artık canvas çizer: logonun çevresinden açılır */
+    html { scrollbar-gutter: stable; } /* kaydırma çubuğu gelince sayfa daralıp kaymasın */
+    .reveal-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .intro-on, .intro-on body { overflow: hidden; }
+    .sn { transition: opacity 800ms cubic-bezier(0.16, 1, 0.3, 1), translate 800ms cubic-bezier(0.16, 1, 0.3, 1), background-color 300ms, backdrop-filter 300ms; }
+    .intro-on .sn { opacity: 0; translate: 0 -8px; pointer-events: none; }
+    .hrh-port.handoff { visibility: hidden; }
+    /* Nöral parazit (js/neural-noise.js): hero'nun arkasında, hero hazır olunca yavaşça belirir. */
+    .nn-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; opacity: 0; transition: opacity 2000ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .hrh-root[data-ready="true"] .nn-canvas { opacity: 0.42; } /* yazıların okunurluğu için düşük */
+  </style>
 </head>
-<body id="bas">
-  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  </svg>
-  <a class="skip pill" href="#ana">İçeriğe geç</a>
-  <header class="wrap">
-    <a href="#bas"><img class="word" src="assets/logo/arte7-logotype.png" alt="arte.7 ana sayfa"></a>
-    <button class="menu pill" aria-expanded="false" aria-controls="nav">Menü <span aria-hidden="true"></span></button>
-    <nav id="nav" aria-label="Ana menü">
-      <a href="#calismalar">Çalışmalar</a><a href="#hizmetler">Hizmetler</a>
-      <a href="#yaklasim">Yaklaşım</a><a href="#iletisim">İletişim</a>
-    </nav>
-    <a class="pill light" href="#iletisim">Proje başlat <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
-  </header>
-  <main id="ana">
-    <section class="hero wrap" aria-labelledby="baslik">
-      <div class="art">
-        <svg viewBox="0 0 640 520" aria-hidden="true">
-          <g fill="none" stroke="currentColor" stroke-opacity=".28">
-            <ellipse cx="320" cy="260" rx="344" ry="148" transform="rotate(-27 320 260)"/>
-            <ellipse cx="320" cy="260" rx="344" ry="148" transform="rotate(-35 320 260)" opacity=".48"/>
-          </g>
-          <g fill="currentColor">
-            <path id="star" d="M0-16Q1-1 16 0Q1 1 0 16Q-1 1-16 0Q-1-1 0-16" transform="translate(504 68)"/>
-            <use href="#star" transform="translate(-328 384) scale(.8)"/>
-          </g>
-        </svg>
-        <img src="assets/logo/arte7-mark-chrome.png" alt="arte.7’nin üç boyutlu krom imzası" fetchpriority="high">
+<body>
+  <a class="skip" href="#giris">İçeriğe geç</a>
+  <div class="intro" id="intro" aria-label="arte.7"></div>
+  <header id="site-header"></header>
+  <main>
+    <section id="giris"></section>
+    <section id="hakkimizda" class="team" aria-labelledby="team-title">
+      <div class="team-top">
+        <p class="team-label">Biz kimiz</p>
+        <p class="team-label">arte.7 · Ekip</p>
       </div>
-      <div class="copy">
-        <h1 id="baslik">Dijital<br> Tasarımda<br> Yeni Çağ.</h1>
-        <p>Markanızın hikâyesini tasarım, video ve dijital stratejiyle anlatıyoruz.</p>
-        <div class="actions">
-          <a class="pill light" href="#iletisim">Proje başlat <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a class="pill" href="#calismalar">Çalışmaları gör <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <div class="team-main">
+        <h2 id="team-title">
+          <span class="ln"><span style="--d:0">İki arkadaş,</span></span>
+          <span class="ln"><span style="--d:1">tek bir yaratıcı</span></span>
+          <span class="ln"><span style="--d:2" class="dim">dil.</span></span>
+        </h2>
+        <div class="team-mark" id="team-mark" role="img" aria-label="arte.7 imza işareti">
+          <img class="flat" src="assets/logo/arte7-mark.png" alt="">
+        </div>
+      </div>
+      <div class="team-foot">
+        <div>
+          <p class="team-body">Kurumsal kimlikten sosyal medyaya, videodan web sitesine kadar her işi aynı masada, baştan sona birlikte yürütüyoruz. Size tek bir muhatap ve tutarlı bir marka kalıyor.</p>
+          <!-- TODO: kurucuların adları ve ikinci kurucunun rolü gelince doldur (js: TEAM) -->
+          <ul class="team-people" id="team-people"></ul>
+        </div>
+        <div class="team-actions">
+          <a class="team-primary" id="team-cta" href="#">Proje başlat</a>
+          <a class="team-secondary" href="#calismalar">Çalışmaları gör
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
         </div>
       </div>
     </section>
-    <section id="calismalar" aria-label="Çalışmalar">
-      <div class="fan">
-        <a href="assets/work/web-tasarimi.jpg"><img src="assets/work/web-tasarimi.jpg" alt="Web tasarımı tanıtımı"></a>
-        <a href="assets/work/hizmetlerimiz-klasor.jpg"><img src="assets/work/hizmetlerimiz-klasor.jpg" alt="Ajans hizmetleri için klasör tasarımı"></a>
-        <a href="assets/work/video-produksiyon-story.jpg"><img src="assets/work/video-produksiyon-story.jpg" alt="Video prodüksiyonu için hikâye tasarımı"></a>
-        <a href="assets/work/telefon.jpg"><img src="assets/work/telefon.jpg" alt="Telefon üzerinde marka uygulaması"></a>
-        <a href="assets/work/grafiti-poster.jpg"><img src="assets/work/grafiti-poster.jpg" alt="Grafiti temalı afiş"></a>
-        <a href="assets/work/kupa.jpg"><img src="assets/work/kupa.jpg" alt="Kupa üzerine imza uygulaması"></a>
-        <a href="assets/work/kartvizit.jpg"><img src="assets/work/kartvizit.jpg" alt="arte.7 kartvizit tasarımı"></a>
-        <a href="assets/work/every-brand-has-a-message.jpg"><img src="assets/work/every-brand-has-a-message.jpg" alt="Her markanın bir mesajı var konseptli afiş"></a>
-        <a href="assets/work/tabela-yeni-cag.jpg"><img src="assets/work/tabela-yeni-cag.jpg" alt="Yeni Çağ tabelası"></a>
-        <a href="assets/work/renk-paleti-kart.jpg"><img src="assets/work/renk-paleti-kart.jpg" alt="Kurumsal renk paleti kartı"></a>
-        <a href="assets/work/foto-video-produksiyon.jpg"><img src="assets/work/foto-video-produksiyon.jpg" alt="Fotoğraf ve video prodüksiyonu tanıtımı"></a>
-        <a href="assets/work/sosyal-medya.jpg"><img src="assets/work/sosyal-medya.jpg" alt="Sosyal medya yönetimi tanıtımı"></a>
-        <a href="assets/work/coming-soon-ekran.jpg"><img src="assets/work/coming-soon-ekran.jpg" alt="Yakında duyurusu için ekran tasarımı"></a>
-        <a href="assets/work/hizmetlerimiz-cember.jpg"><img src="assets/work/hizmetlerimiz-cember.jpg" alt="Çember motifli hizmetler kapağı"></a>
-        <a href="assets/work/dijital-pazarlama.jpg"><img src="assets/work/dijital-pazarlama.jpg" alt="Dijital pazarlama tanıtımı"></a>
-      </div>
-      <div class="controls">
-        <button aria-label="Önceki çalışma"><svg class="left" aria-hidden="true"><use href="#arrow"/></svg></button>
-        <output></output>
-        <button aria-label="Sonraki çalışma"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-      </div>
-      <ul class="tags wrap"><li>Kurumsal Kimlik</li><li>Sosyal Medya</li><li>Video Prodüksiyon</li><li>Dijital Pazarlama</li><li>Web Tasarımı</li></ul>
-      <dialog aria-label="Çalışmanın tamamı">
-        <button aria-label="Kapat" autofocus>×</button>
-        <div class="preview"></div>
-      </dialog>
-    </section>
-    <section id="hizmetler" class="wrap block">
-      <h2>Hizmetler</h2>
-      <ol>
-        <li><h3>Kurumsal Kimlik Tasarımı</h3><p>Logodan kartvizite, markanızın her temas noktasında aynı dili konuşan bir kimlik.</p></li>
-        <li><h3>Sosyal Medya Yönetimi</h3><p>Kimliğinizi yansıtan özgün içerikler ve tutarlı bir iletişim diliyle hedef kitlenize ulaşın.</p></li>
-        <li><h3>Fotoğraf ve Video Prodüksiyon</h3><p>Akılda kalıcı görüntülerle ürünlerinizi profesyonel standartlarda sunalım.</p></li>
-        <li><h3>Dijital Pazarlama</h3><p>Kampanya, reklam metni ve analizle markanızı hedef kitlenizle buluşturalım.</p></li>
-        <li><h3>Web Tasarımı</h3><p>Markanızın dijital varlığını güçlendiren, hızlı ve etkileyici web siteleri.</p></li>
-      </ol>
-    </section>
-    <section id="yaklasim" class="block" aria-label="Yaklaşım">
-      <div class="wrap">
-        <blockquote>“Önemli olan ne paylaşmak istediğiniz değil, kitlenizin neyi görmesi gerektiği.”</blockquote>
-        <ol>
-          <li><h3>Keşif</h3><p>Markanızı dinliyor, kitlenizin ihtiyaçlarını ve projenin hedefini birlikte belirliyoruz.</p></li>
-          <li><h3>Tasarım</h3><p>İlk fikirleri görsel bir dile dönüştürüyor, geri bildirimlerinizle tasarımı geliştiriyoruz.</p></li>
-          <li><h3>Yayın</h3><p>İçerikleri her mecraya uyarlıyor, yayına alıyor ve sonuçları takip ediyoruz.</p></li>
-        </ol>
-      </div>
-    </section>
-    <section id="iletisim" class="wrap block">
-      <h2>Birlikte bir şey yapalım.</h2>
-      <!-- TODO: gerçek e-posta -->
-      <a class="pill light" href="mailto:merhaba@arte7.com">merhaba@arte7.com <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
-      <!-- TODO: gerçek sosyal medya bağlantıları -->
-      <div class="social"><a href="#" aria-disabled="true">Instagram</a><a href="#" aria-disabled="true">Behance</a></div>
-      <p>Bu site çerez kullanmaz ve sizden veri toplamaz. Bize yazdığınız e-postalar yalnızca size dönüş yapmak için kullanılır.</p>
-    </section>
+    <section id="calismalar" aria-label="Seçili işler"></section>
   </main>
-  <footer class="wrap">
-    <a href="#bas"><img src="assets/logo/arte7-mark.png" alt="arte.7 imzası, başa dön"></a>
-    <small>© 2026 arte.7</small>
-    <nav aria-label="Alt menü"><a href="#calismalar">Çalışmalar</a><a href="#hizmetler">Hizmetler</a><a href="#yaklasim">Yaklaşım</a><a href="#iletisim">İletişim</a></nav>
-  </footer>
+
+  <script type="module">
+    import { mountSiteNav } from './js/site-nav.js';
+    import { mountLogoReveal } from './js/logo-reveal.js';
+    import { mountHelixRibbonHero } from './js/helix-ribbon-hero.js';
+    import { mountFolderLookbook } from './js/folder-lookbook.js';
+    import { mountNeuralNoise } from './js/neural-noise.js';
+
+    // Sayfa yenilenince her zaman en üstten, logo girişinden başlar.
+    history.scrollRestoration = 'manual';
+
+    const work = (file, title) => ({ src: `assets/work/sm/${file}.jpg`, title });
+    const EMAIL = 'merhaba@arte7.com'; // TODO: gerçek e-posta
+    const INSTAGRAM = 'https://www.instagram.com/arte7._/';
+
+    mountSiteNav(document.getElementById('site-header'), {
+      brand: { logo: 'assets/logo/arte7-logotype.png', label: 'arte.7 ana sayfa' },
+      cta: { label: 'Proje başlat', href: `mailto:${EMAIL}` },
+      items: [
+        { id: 'hizmetler', label: 'Hizmetler', href: '#hizmetler', image: 'assets/work/sm/dijital-pazarlama.jpg' },
+        { id: 'calismalar', label: 'Çalışmalar', href: '#calismalar', image: 'assets/work/sm/kartvizit.jpg' },
+        { id: 'hakkimizda', label: 'Hakkımızda', href: '#hakkimizda', image: 'assets/work/sm/tabela-yeni-cag.jpg' },
+        { id: 'iletisim', label: 'İletişim', href: '#iletisim', image: 'assets/work/sm/telefon.jpg' },
+      ],
+      contact: [
+        { label: 'Yeni proje', text: EMAIL, href: `mailto:${EMAIL}` },
+        { label: 'Instagram', text: '@arte7._', href: INSTAGRAM },
+      ],
+      social: [{ label: 'Instagram', href: INSTAGRAM }],
+    });
+
+    // Giriş: ışık çizgisinden doğan logo parlar ve kendiliğinden hero'daki imzanın yerine uçar.
+    // Kaydırma, tıklama ya da bir tuş geçişi hemen başlatır. Hero'nun harfleri geçiş başlayınca yükselir.
+    const root = document.documentElement;
+    root.classList.add('intro-on');
+    let heroGo;
+    const heroGate = new Promise(r => (heroGo = r));
+    const introEl = document.getElementById('intro');
+    const port = () => document.querySelector('#giris .hrh-port');
+    mountLogoReveal(introEl, {
+      logo: 'assets/logo/arte7-mark.png',
+      label: 'arte.7',
+      getTarget: () => { const p = port(); if (!p) return null; p.classList.add('handoff'); return p.getBoundingClientRect(); },
+      onLeave: () => { introEl.classList.add('leaving'); root.classList.remove('intro-on'); heroGo(); },
+      onEnd: () => { port()?.classList.remove('handoff'); introEl.remove(); },
+    });
+
+    mountHelixRibbonHero(document.getElementById('giris'), {
+      greeting: 'Dijital Tasarımda',
+      name: 'Yeni Çağ.',
+      subtitle: 'Yapay Zekâ ile Yeni Video Tasarımları',
+      portrait: 'assets/logo/arte7-mark.png',
+      portraitAlt: 'arte.7 imza işareti',
+      portraitRatio: 800 / 580,
+      bio: 'arte.7; kurumsal kimlik, sosyal medya, video prodüksiyon, dijital pazarlama ve web tasarımını tek ekipte yapan yaratıcı ajans.',
+      scrollHint: 'Aşağı kaydırın',
+      cardRatio: 1.6,
+      cardWidth: 0.21,
+      waitFor: heroGate,
+      projects: [
+        work('kartvizit', 'Kartvizit'),
+        work('sosyal-medya', 'Sosyal Medya'),
+        work('video-produksiyon-story', 'Video Prodüksiyon'),
+        work('tabela-yeni-cag', 'Tabela'),
+        work('web-tasarimi', 'Web Tasarımı'),
+        work('dijital-pazarlama', 'Dijital Pazarlama'),
+        work('kupa', 'Kupa'),
+        work('telefon', 'Telefon'),
+        work('grafiti-poster', 'Grafiti Poster'),
+        work('renk-paleti-kart', 'Renk Paleti'),
+        work('foto-video-produksiyon', 'Foto ve Video'),
+        work('every-brand-has-a-message', 'Marka Mesajı'),
+      ],
+    });
+
+    // Hero'nun arkasında elektrik mavisi nöral desen.
+    mountNeuralNoise(document.querySelector('#giris .hrh-stage'), { color: [0.24, 0.35, 1.0], speed: 0.0008 });
+
+    // Biz kimiz: kurucular ve dönen metal imza.
+    // TODO: adlar ve ikinci kurucunun rolü gelince doldur; boş alan sayfada görünmez.
+    const TEAM = [
+      { name: '', role: 'Web tasarım' },
+      { name: '', role: '' },
+    ];
+    document.getElementById('team-people').append(...TEAM.map((m, i) => {
+      const li = document.createElement('li');
+      li.className = 'team-person';
+      const b = document.createElement('b'); b.textContent = String(i + 1).padStart(2, '0');
+      const d = document.createElement('div');
+      const st = document.createElement('strong'); st.textContent = m.name || 'Kurucu ortak';
+      d.append(st);
+      const sub = [m.name ? 'Kurucu ortak' : '', m.role].filter(Boolean).join(' · ');
+      if (sub) { const sm = document.createElement('small'); sm.textContent = sub; d.append(sm); }
+      li.append(b, d);
+      return li;
+    }));
+    document.getElementById('team-cta').href = `mailto:${EMAIL}`;
+    const team = document.getElementById('hakkimizda');
+    const teamBox = document.getElementById('team-mark');
+    let metal = null;
+    // Başlık satırları bölüm görünür olunca bir kez yükselir.
+    const rise = new IntersectionObserver(([e]) => { if (e.isIntersecting) { team.classList.add('in'); rise.disconnect(); } }, { threshold: 0.3 });
+    rise.observe(team);
+    // three.js yalnızca bölüm ekrana yaklaşınca yüklenir; WebGL yoksa düz logo yerinde kalır.
+    const near = new IntersectionObserver(async entries => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      near.disconnect();
+      if (!document.createElement('canvas').getContext('webgl2')) return;
+      try {
+        const { mountMetalMark } = await import('./js/metal-mark.js');
+        metal = await mountMetalMark(teamBox, { src: 'assets/logo/arte7-mark.png', finish: 'polished', color: '#120A8F', reduce: matchMedia('(prefers-reduced-motion: reduce)').matches });
+        teamBox.classList.add('ready');
+      } catch (err) {
+        console.warn('Metal imza çizilemedi:', err);
+      }
+    }, { rootMargin: '400px 0px' });
+    near.observe(teamBox);
+
+    mountFolderLookbook(document.getElementById('calismalar'), {
+      title: 'Seçili İşler',
+      subtitle: 'arte.7 çalışma dosyası',
+      line: 'Dosya 01 · 2026',
+      footer: 'Dikkatle açın',
+      logo: 'assets/logo/arte7-logotype.png',
+      sheets: [
+        { image: 'assets/work/sm/kartvizit.jpg', alt: 'arte.7 kartvizit tasarımı', code: 'İş 01', title: 'Kartvizit', detail: 'Kurumsal kimlik' },
+        { image: 'assets/work/sm/sosyal-medya.jpg', alt: 'Sosyal medya gönderi tasarımı', code: 'İş 02', title: 'Sosyal Medya', detail: 'İçerik tasarımı' },
+        { image: 'assets/work/sm/web-tasarimi.jpg', alt: 'Web tasarımı tanıtım görseli', code: 'İş 03', title: 'Web Tasarımı', detail: 'Arayüz ve site' },
+        { image: 'assets/work/sm/kupa.jpg', alt: 'arte.7 logolu kupa', code: 'İş 04', title: 'Kupa', detail: 'Marka ürünleri' },
+      ],
+    });
+  </script>
 </body>
 </html>

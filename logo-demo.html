@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>arte.7 · Sıvı cam logo</title>
+<link rel="icon" href="assets/logo/favicon.png">
+<style>
+  @font-face { font-family: Inter; src: url(assets/fonts/inter-latin.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+  @font-face { font-family: Inter; src: url(assets/fonts/inter-latin-ext.woff2) format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02AF, U+1E00-1EFF; }
+  html, body { margin: 0; height: 100%; background: #0E0C24; color: #F7F6F2; font-family: Inter, sans-serif; }
+  main { position: relative; height: 100svh; overflow: hidden; }
+  .hint { position: absolute; inset: auto 0 48px; margin: 0; text-align: center; font-size: 16px; color: rgb(247 246 242 / 0.7); pointer-events: none; }
+  /* WebGL yoksa logo düz hâliyle görünür */
+  .fallback { display: none; position: absolute; inset: 0; margin: auto; width: min(64vw, 720px); height: fit-content; }
+  .fluid-off .fallback { display: block; }
+</style>
+</head>
+<body>
+<main id="logo">
+  <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">arte.7</h1>
+  <img class="fallback" src="assets/logo/arte7-logotype.png" alt="">
+  <p class="hint">İmleci logonun üzerinde gezdirin.</p>
+</main>
+<script type="module">
+  import { mountFluidLogo } from './js/fluid-logo.js';
+  mountFluidLogo(document.getElementById('logo'), {
+    images: ['assets/logo/arte7-mark.png', 'assets/logo/arte7-logotype.png'],
+  });
+</script>
+</body>
+</html>

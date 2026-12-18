@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>arte.7 · Metal imza</title>
+<link rel="icon" href="assets/logo/favicon.png">
+<script type="importmap">
+  { "imports": { "three": "./js/vendor/three/three.module.min.js", "three/addons/": "./js/vendor/three/addons/" } }
+</script>
+<style>
+  @font-face { font-family: Inter; src: url(assets/fonts/inter-latin.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+  @font-face { font-family: Inter; src: url(assets/fonts/inter-latin-ext.woff2) format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02AF, U+1E00-1EFF; }
+  :root { --primary: #120A8F; --ink: #0E0C24; --paper: #F7F6F2; --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 64px 12px; background: var(--paper); font-family: Inter, sans-serif; }
+
+  .cta { --fg: var(--paper); --bg: var(--ink); --soft: rgb(247 246 242 / 0.68); --faint: rgb(247 246 242 / 0.48); --accent: rgb(247 246 242 / 0.6);
+    position: relative; width: 100%; max-width: 1240px; overflow: hidden; border-radius: 20px; color: var(--fg); background: var(--bg);
+    transition: color 700ms var(--ease), background-color 700ms var(--ease); }
+  .cta.light { --fg: var(--ink); --bg: rgb(14 12 36 / 0.06); --soft: rgb(14 12 36 / 0.7); --faint: rgb(14 12 36 / 0.6); --accent: var(--primary); }
+  .cta::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(55% 70% at 78% 40%, rgb(18 10 143 / 0.45), transparent 70%); transition: opacity 700ms var(--ease); }
+  .cta.light::before { opacity: 0.25; }
+
+  .grid { position: relative; display: grid; gap: 40px; align-items: center; padding: 56px 24px; }
+  @media (min-width: 768px) { .grid { grid-template-columns: 1.08fr 0.92fr; gap: 24px; padding: 96px 64px; } }
+  @media (min-width: 1024px) { .grid { padding: 96px 80px; } }
+
+  .copy { order: 2; }
+  @media (min-width: 768px) { .copy { order: 1; } }
+  .kicker { margin: 0; font-size: 13px; letter-spacing: 0.02em; color: var(--faint); }
+  h2 { margin: 20px 0 0; max-width: 14ch; font-size: clamp(40px, 6vw, 72px); font-weight: 700; line-height: 1.04; letter-spacing: -0.02em; }
+  h2 span { color: var(--accent); transition: color 700ms var(--ease); }
+  .body { margin: 24px 0 0; max-width: 42ch; font-size: 16px; line-height: 1.6; color: var(--soft); }
+  @media (min-width: 768px) { .body { font-size: 18px; } }
+
+  .actions { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+  .primary { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 20px; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none;
+    background: var(--primary); color: var(--paper); transition: transform 200ms var(--ease), box-shadow 200ms var(--ease); }
+  .primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgb(18 10 143 / 0.4); }
+  .primary:active { transform: translateY(0); }
+  .primary:focus-visible, .secondary:focus-visible, .look:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
+  /* Harfler yuvarlanarak yenisiyle yer değiştirir */
+  .roll { display: inline-flex; overflow: hidden; }
+  .roll > span { position: relative; display: inline-block; white-space: pre; transition: transform 520ms var(--ease); transition-delay: calc(var(--i) * 18ms); }
+  .roll > span::after { content: attr(data-c); position: absolute; left: 0; top: 100%; }
+  .primary:hover .roll > span, .primary:focus-visible .roll > span { transform: translateY(-100%); }
+
+  .secondary { position: relative; display: inline-flex; align-items: center; gap: 4px; min-height: 48px; font-size: 15px; font-weight: 600; color: var(--fg); text-decoration: none; }
+  .secondary svg { width: 16px; height: 16px; transition: transform 420ms var(--ease); }
+  .secondary:hover svg, .secondary:focus-visible svg { transform: translate(3px, -3px); }
+  .secondary::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: currentColor;
+    transform: scaleX(0.35); transform-origin: left; opacity: 0.45; transition: transform 520ms var(--ease), opacity 300ms; }
+  .secondary:hover::after, .secondary:focus-visible::after { transform: scaleX(1); opacity: 1; }
+
+  .facts { margin: 48px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 13px; color: var(--faint); }
+
+  .side { order: 1; display: flex; flex-direction: column; align-items: center; }
+  @media (min-width: 768px) { .side { order: 2; } }
+  .mark { position: relative; aspect-ratio: 1; width: min(64vw, 240px); user-select: none; }
+  @media (min-width: 768px) { .mark { width: min(36vw, 380px); } }
+  .mark .flat { position: absolute; inset: 16%; width: 68%; height: 68%; object-fit: contain; transition: opacity 500ms, filter 700ms var(--ease); }
+  .cta.light .mark .flat { filter: brightness(0.1); }
+  .mark.ready .flat { opacity: 0; }
+  .mark canvas { position: absolute; inset: 0; opacity: 0; transition: opacity 500ms; }
+  .mark.ready canvas { opacity: 1; }
+
+  .looks { margin-top: 16px; display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: rgb(247 246 242 / 0.08); transition: background-color 700ms var(--ease); }
+  .cta.light .looks { background: rgb(14 12 36 / 0.06); }
+  .look { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 12px 8px 8px; border: 0; border-radius: 8px; font: 500 13px Inter, sans-serif;
+    background: transparent; color: var(--faint); cursor: pointer; transition: color 300ms, background-color 300ms; }
+  .look:hover { color: var(--fg); }
+  .look[aria-checked="true"] { color: var(--fg); background: rgb(247 246 242 / 0.12); }
+  .cta.light .look[aria-checked="true"] { background: var(--paper); }
+  .chip { width: 16px; height: 16px; border-radius: 50%; }
+  .hint { margin: 12px 0 0; display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--faint); }
+  .hint svg { width: 16px; height: 16px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cta, .cta::before, h2 span, .roll > span, .secondary svg, .secondary::after, .primary, .mark .flat, .mark canvas { transition: none; }
+  }
+</style>
+</head>
+<body>
+<section class="cta" aria-labelledby="cta-title">
+  <div class="grid">
+    <div class="copy">
+      <p class="kicker">arte.7 · yaratıcı ajans</p>
+      <h2 id="cta-title">Markanızın yeni yüzü <span>birlikte şekillensin.</span></h2>
+      <p class="body">Kurumsal kimlik, sosyal medya, video ve web tasarımını tek ekipte topluyoruz. Projenizi anlatın, nasıl ilerleyeceğimizi birlikte planlayalım.</p>
+      <div class="actions">
+        <!-- TODO: gerçek e-posta adresi gelince değiştir -->
+        <a class="primary" href="mailto:merhaba@arte7.com">
+          <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Proje başlat</span>
+          <span class="roll" aria-hidden="true"></span>
+        </a>
+        <a class="secondary" href="index.html">Çalışmaları gör
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+      <ul class="facts">
+        <li>Kurumsal kimlik</li><li>Sosyal medya</li><li>Video prodüksiyon</li><li>Web tasarımı</li>
+      </ul>
+    </div>
+
+    <div class="side">
+      <div class="mark" id="mark" role="img" aria-label="arte.7 imza işareti">
+        <img class="flat" src="assets/logo/arte7-mark.png" alt="">
+      </div>
+      <div class="looks" role="radiogroup" aria-label="Yüzey">
+        <button class="look" type="button" role="radio" aria-checked="true" data-look="polished"><span class="chip" style="background:linear-gradient(135deg,#F7F6F2 0%,rgb(14 12 36/.45) 48%,#F7F6F2 62%,rgb(14 12 36/.6) 100%)"></span>Krom</button>
+        <button class="look" type="button" role="radio" aria-checked="false" data-look="anodized"><span class="chip" style="background:#120A8F;box-shadow:inset 0 0 0 1px rgb(247 246 242/.3)"></span>Lacivert</button>
+        <button class="look" type="button" role="radio" aria-checked="false" data-look="black"><span class="chip" style="background:linear-gradient(135deg,rgb(14 12 36/.7),#0E0C24)"></span>Siyah</button>
+      </div>
+      <p class="hint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 4 0 1 1-6-3.8"/><path d="m13 5 2 3.2-3.4 1.6"/><path d="M12 3v18"/></svg>
+        Çevirmek için sürükleyin
+      </p>
+    </div>
+  </div>
+</section>
+
+<script type="module">
+  import { mountMetalMark } from './js/metal-mark.js';
+
+  // Buton metnini harf harf yaz (yuvarlanma efekti için)
+  const roll = document.querySelector('.roll');
+  [...'Proje başlat'].forEach((c, i) => {
+    const s = document.createElement('span');
+    s.textContent = c; s.dataset.c = c; s.style.setProperty('--i', i);
+    roll.append(s);
+  });
+
+  const cta = document.querySelector('.cta');
+  const box = document.getElementById('mark');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let mark = null;
+
+  const buttons = document.querySelectorAll('.look');
+  buttons.forEach(b => b.addEventListener('click', () => {
+    buttons.forEach(o => o.setAttribute('aria-checked', String(o === b)));
+    // Siyah metal koyu zeminde kaybolur, bu yüzden kutu açılır
+    cta.classList.toggle('light', b.dataset.look === 'black');
+    mark?.setFinish(b.dataset.look);
+  }));
+
+  // three.js yalnızca kutu ekrana yaklaşınca çalışır; WebGL yoksa düz logo yerinde kalır
+  const near = new IntersectionObserver(async entries => {
+    if (!entries.some(e => e.isIntersecting)) return;
+    near.disconnect();
+    if (!document.createElement('canvas').getContext('webgl2')) return;
+    try {
+      const look = document.querySelector('.look[aria-checked="true"]').dataset.look;
+      mark = await mountMetalMark(box, { src: 'assets/logo/arte7-mark.png', finish: look, color: '#120A8F', reduce });
+      box.classList.add('ready');
+    } catch (err) {
+      console.warn('Metal imza çizilemedi:', err);
+    }
+  }, { rootMargin: '400px 0px' });
+  near.observe(box);
+</script>
+</body>
+</html>

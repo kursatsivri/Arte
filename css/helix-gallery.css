@@ -1,0 +1,33 @@
+/* Sarmal galeri bileşeninin kendi stilleri (js/helix-gallery.js). Sitenin tasarımından bağımsız. */
+.helix-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; contain: paint; background: var(--color-ink); }
+.helix-3d { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.helix-world { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+.helix-spin { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
+.helix-slice { position: absolute; transform-style: preserve-3d; }
+.helix-face { position: absolute; inset: 0; overflow: hidden; background: var(--color-ink); backface-visibility: hidden; }
+.helix-face img { position: absolute; top: 0; max-width: none; object-fit: cover; pointer-events: none; user-select: none; }
+.helix-back { transform: rotateY(180deg); }
+.helix-mirror { position: absolute; inset: 0; transform: scaleX(-1); }
+.helix-shade { position: absolute; inset: 0; background: var(--color-ink); }
+.helix-fade { position: absolute; inset-inline: 0; z-index: 2; height: 18%; pointer-events: none; }
+.helix-fade-top { top: 0; background: linear-gradient(var(--color-ink), transparent); }
+.helix-fade-bottom { bottom: 0; background: linear-gradient(transparent, var(--color-ink)); }
+.helix-pause { position: absolute; right: var(--gutter); bottom: 32px; z-index: 4; width: 44px; height: 44px; border: 1px solid rgb(247 246 242 / 0.24);
+  border-radius: 50%; background: rgb(14 12 36 / 0.56); backdrop-filter: blur(8px); cursor: pointer; transition: transform 200ms var(--ease), border-color 200ms; }
+.helix-pause:hover { transform: translateY(-2px); border-color: rgb(247 246 242 / 0.6); }
+.helix-pause:active { transform: none; }
+.helix-pause::before, .helix-pause::after { content: ""; position: absolute; top: 14px; width: 4px; height: 16px; border-radius: 4px; background: var(--color-paper); }
+.helix-pause::before { left: 16px; } .helix-pause::after { left: 24px; }
+.helix-pause[data-state="paused"]::before { left: 16px; width: 0; height: 0; border-radius: 0; background: none;
+  border-block: 8px solid transparent; border-left: 12px solid var(--color-paper); }
+.helix-pause[data-state="paused"]::after { display: none; }
+.helix-wave { position: absolute; inset: 0; transform-style: preserve-3d; animation: wave 7.2s ease-in-out infinite; }
+@keyframes wave { 0%, 100% { transform: translate3d(0, -10px, -24px); } 50% { transform: translate3d(0, 10px, 24px); } }
+.helix-paused .helix-wave { animation-play-state: paused; }
+.helix-spin { animation: spin-in 3200ms cubic-bezier(0.55, 0, 0.2, 1) 1400ms both; }
+.helix-face { animation: face-in 600ms ease-out 1400ms both; }
+@keyframes spin-in { from { translate: 0 130vh; } }
+@keyframes face-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .helix-wave, .helix-spin, .helix-face { animation: none; } }
+.helix-pause { opacity: clamp(0, (1 - var(--progress, 0)) * 8, 1); }
+.helix-world { opacity: clamp(0, (1 - var(--progress, 0)) * 3.4, 1); }

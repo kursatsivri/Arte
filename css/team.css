@@ -1,0 +1,60 @@
+/* Biz kimiz: hero ile dosya bölümünün arasında, onlarla aynı dilde. Kutu yok; aynı koyu mavi zemin, hero'nun yazı
+   ölçüleri ve kenar boşlukları. Başlık satırları hero'daki harfler gibi alttan yükselir. Sağda dönen metal arte.7
+   imzası (js/metal-mark.js), arkasında dosya bölümündeki gibi yumuşak bir elektrik mavisi ışık. */
+.team { --g: 32px; --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative; overflow: hidden; isolation: isolate; min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; gap: 48px;
+  padding: calc(var(--g) + 64px) var(--g) var(--g); background: var(--color-primary); color: var(--color-paper); }
+@media (max-width: 1023px) { .team { --g: 24px; } }
+@media (max-width: 719px) { .team { --g: 16px; gap: 32px; } }
+
+/* Üst satır: hero'daki "Aşağı kaydırın" ile aynı küçük etiketler */
+.team-top { display: flex; justify-content: space-between; gap: 24px; }
+.team-label { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1; }
+.team-label + .team-label { color: rgb(247 246 242 / 0.72); }
+
+/* Orta: başlık solda, metal imza sağda */
+.team-main { display: grid; align-items: center; gap: 32px; }
+@media (min-width: 900px) { .team-main { grid-template-columns: 1.25fr 0.75fr; } }
+.team h2 { margin: 0; font-size: clamp(44px, 6.6vw, 112px); font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
+.team h2 .ln { display: block; overflow: hidden; padding-bottom: 0.08em; }
+.team h2 .ln > span { display: block; transform: translateY(110%); transition: transform 1100ms var(--ease); transition-delay: calc(var(--d) * 120ms); }
+.team.in h2 .ln > span { transform: none; }
+.team h2 .dim { color: rgb(247 246 242 / 0.56); }
+
+.team-mark { position: relative; justify-self: center; aspect-ratio: 1; width: min(72vw, 320px); user-select: none; order: -1; }
+@media (min-width: 900px) { .team-mark { width: min(34vw, 480px); order: 0; } }
+.team-mark::before { content: ""; position: absolute; inset: -24%; z-index: -1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(61 90 254 / 0.36), transparent); }
+.team-mark .flat { position: absolute; inset: 16%; width: 68%; height: 68%; object-fit: contain; transition: opacity 500ms; }
+.team-mark.ready .flat { opacity: 0; }
+.team-mark canvas { position: absolute; inset: 0; opacity: 0; transition: opacity 500ms; }
+.team-mark.ready canvas { opacity: 1; }
+
+/* Alt: metin, kurucular ve butonlar; hero'daki alt metinle aynı hizada */
+.team-foot { display: grid; gap: 32px; align-items: end; }
+@media (min-width: 900px) { .team-foot { grid-template-columns: 1fr auto; } }
+.team-body { margin: 0; max-width: 32em; font-size: 20px; line-height: 1.4; letter-spacing: -0.01em; }
+@media (max-width: 1023px) { .team-body { font-size: 16px; } }
+.team-people { margin: 24px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 16px 48px; }
+.team-person b { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: rgb(247 246 242 / 0.72); }
+.team-person strong { display: block; margin-top: 8px; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+.team-person small { display: block; margin-top: 4px; font-size: 16px; color: rgb(247 246 242 / 0.72); }
+
+.team-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; }
+/* Menüdeki "Proje başlat" ile aynı buton */
+.team-primary { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 24px; background: var(--color-paper); color: var(--color-ink);
+  font-size: 16px; font-weight: 600; text-decoration: none; transition: background-color 200ms, color 200ms, transform 200ms var(--ease); }
+.team-primary:hover { background: var(--color-accent); color: var(--color-paper); }
+.team-primary:active { transform: scale(0.96); }
+.team-secondary { position: relative; display: inline-flex; align-items: center; gap: 4px; min-height: 48px; font-size: 16px; font-weight: 600; color: var(--color-paper); text-decoration: none; }
+.team-secondary svg { width: 16px; height: 16px; transition: transform 420ms var(--ease); }
+.team-secondary:hover svg, .team-secondary:focus-visible svg { transform: translate(4px, -4px); }
+.team-secondary::after { content: ""; position: absolute; left: 0; right: 20px; bottom: 8px; height: 1px; background: currentColor;
+  transform: scaleX(0.35); transform-origin: left; opacity: 0.56; transition: transform 520ms var(--ease), opacity 300ms; }
+.team-secondary:hover::after, .team-secondary:focus-visible::after { transform: scaleX(1); opacity: 1; }
+.team-primary:focus-visible, .team-secondary:focus-visible { outline: 2px solid var(--color-paper); outline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .team h2 .ln > span { transform: none; transition: none; }
+  .team-mark .flat, .team-mark canvas, .team-primary, .team-secondary svg, .team-secondary::after { transition: none; }
+}

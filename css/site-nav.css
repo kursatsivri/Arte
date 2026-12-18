@@ -1,0 +1,57 @@
+/* Site başlığı ve tam ekran menü (js/site-nav.js). Renkler AGENTS.md'den. */
+.sn { position: fixed; inset: 0 0 auto; z-index: 50; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px;
+  padding: 16px 32px; color: var(--color-paper); pointer-events: none; transition: background-color 300ms, backdrop-filter 300ms; }
+.sn > * { pointer-events: auto; }
+.sn-brand { display: flex; align-items: center; min-height: 44px; justify-self: start; border-radius: 4px; }
+.sn-brand img { height: 24px; width: auto; display: block; }
+.sn-brand:focus-visible, .sn-cta:focus-visible, .sn-round:focus-visible, .sn-arrow:focus-visible, .sn-menu-list a:focus-visible { outline: 2px solid var(--color-paper); outline-offset: 4px; }
+.sn-right { display: flex; align-items: center; gap: 8px; justify-self: end; }
+.sn-cta { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 24px; background: var(--color-paper); color: var(--color-ink);
+  font-size: 14px; font-weight: 600; text-decoration: none; transition: background-color 200ms, color 200ms, transform 200ms; }
+.sn-cta:hover { background: var(--color-accent); color: var(--color-paper); }
+.sn-cta:active, .sn-round:active { transform: scale(0.96); }
+.sn-round { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid rgb(247 246 242 / 0.32); border-radius: 50%;
+  background: rgb(14 12 36 / 0.4); color: inherit; cursor: pointer; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  transition: background-color 200ms, border-color 200ms, transform 200ms; }
+.sn-round:hover { background: var(--color-accent); border-color: var(--color-accent); }
+.sn-round svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+/* ---- tam ekran menü ---- */
+.sn-lock, .sn-lock body { overflow: hidden; }
+.sn-menu { position: fixed; inset: 0; z-index: 60; display: grid; grid-template-rows: auto 1fr auto; gap: 32px; padding: 16px 32px 32px;
+  overflow-y: auto; background: var(--color-ink); color: var(--color-paper); clip-path: inset(0 0 100% 0); transition: clip-path 480ms cubic-bezier(0.7, 0, 0.2, 1); }
+.sn-menu.open { clip-path: inset(0); }
+.sn-menu[hidden] { display: none; }
+.sn-menu-top { display: flex; align-items: center; justify-content: space-between; }
+.sn-menu-body { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 32px; align-items: start; min-height: 0; padding-top: 32px; }
+.sn-label { margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(247 246 242 / 0.56); }
+.sn-info { display: grid; gap: 32px; }
+.sn-arrow { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: inherit; font-size: 16px; text-decoration: none; border-radius: 4px; }
+.sn-arrow::after { content: "↗"; transition: transform 200ms; }
+.sn-arrow:hover::after { transform: translate(2px, -2px); }
+.sn-arrow:hover { color: var(--color-paper); text-decoration: underline; text-underline-offset: 4px; }
+.sn-menu-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.sn-menu-list a { display: inline-block; overflow: hidden; padding: 4px 0; border-radius: 4px; color: rgb(247 246 242 / 0.4);
+  font-size: clamp(40px, 6vw, 88px); font-weight: 700; line-height: 1; letter-spacing: -0.04em; text-decoration: none; transition: color 240ms; }
+.sn-menu-list a span { display: inline-block; transform: translateY(110%); transition: transform 640ms cubic-bezier(0.2, 0.8, 0.2, 1); transition-delay: calc(160ms + var(--i) * 64ms); }
+.sn-menu.open .sn-menu-list a span { transform: none; }
+.sn-menu-list a.on, .sn-menu-list a:hover { color: var(--color-paper); }
+.sn-pic { position: relative; align-self: end; justify-self: end; width: min(100%, 320px); aspect-ratio: 1; overflow: hidden; border-radius: 8px; background: var(--color-primary);
+  opacity: 0; transform: translateY(16px); transition: opacity 400ms 320ms, transform 640ms cubic-bezier(0.2, 0.8, 0.2, 1) 320ms; }
+.sn-menu.open .sn-pic { opacity: 1; transform: none; }
+.sn-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity 320ms, transform 640ms; }
+.sn-pic img.on { opacity: 1; transform: none; }
+.sn-menu-foot { display: flex; align-items: end; justify-content: space-between; gap: 24px; }
+.sn-social { display: flex; gap: 24px; }
+.sn-copy { margin: 0; font-size: 14px; color: rgb(247 246 242 / 0.56); }
+
+@media (max-width: 1023px) { .sn { padding: 16px 24px; } .sn-menu { padding: 16px 24px 24px; } }
+@media (max-width: 719px) {
+  .sn { padding: 12px 16px; } .sn-cta { display: none; }
+  .sn-menu { padding: 12px 16px 24px; gap: 24px; }
+  .sn-menu-body { grid-template-columns: 1fr; gap: 32px; padding-top: 16px; }
+  .sn-menu-nav { order: -1; } .sn-pic { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sn-menu, .sn-menu-list a span, .sn-pic, .sn-pic img { transition: none; }
+}

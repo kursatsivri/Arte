@@ -1,0 +1,71 @@
+/* Buzlu dosya (js/folder-lookbook.js). Masa koyu mavi (hero'yla aynı zemin), plastik elektrik mavisi, kâğıt kırık beyaz. */
+.ffl-root { --ffl-bg: var(--color-primary); --ffl-tint: var(--color-accent); --ffl-paper: var(--color-paper); --ffl-ink: var(--color-paper);
+  --ffl-lx: 50%; --ffl-ly: 38%; --ffl-fl: 0;
+  position: relative; overflow: hidden; width: 100%; height: 100svh; min-height: 560px; background: var(--ffl-bg); color: var(--ffl-ink); isolation: isolate; }
+.ffl-root img { max-width: none; }
+/* Hero'dan gelirken zemin aynı kalır; aşağı doğru hafifçe mürekkebe koyulaşır, dosya masada parlar. */
+.ffl-glow { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(52% 46% at 50% 50%, rgb(61 90 254 / 0.24), transparent 72%), linear-gradient(to bottom, transparent 40%, rgb(14 12 36 / 0.5)); }
+.ffl-rig { position: absolute; inset: 0; perspective: 1900px; visibility: hidden; opacity: 0; transform: translateY(64px);
+  transition: opacity 700ms ease-out, transform 1000ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.ffl-in-view .ffl-rig { opacity: 1; transform: none; }
+.ffl-shell { position: absolute; left: 0; top: 0; perspective: 2600px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ffl-back { position: absolute; inset: 0; z-index: 1; border-radius: 4px 12px 12px 4px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ffl-tint) 46%, #0E0C24), #120A8F 34%, #0E0C24 70%, color-mix(in srgb, var(--ffl-tint) 52%, #0E0C24));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ffl-tint) 46%, transparent), 0 40px 80px -32px rgb(14 12 36 / 0.9); }
+.ffl-tab { position: absolute; z-index: 1; left: 100%; top: 52%; width: 3.6%; height: 25%; margin-left: -1px; border-radius: 0 8px 8px 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ffl-tint) 62%, #0E0C24), color-mix(in srgb, var(--ffl-tint) 36%, #0E0C24));
+  box-shadow: inset -1px 0 0 color-mix(in srgb, var(--ffl-tint) 70%, #fff); }
+.ffl-paper { position: absolute; z-index: 1; border-radius: 2px; background: linear-gradient(180deg, #ecebe6, #deddd8); box-shadow: 0 0 0 1px rgb(14 12 36 / 0.12), 0 8px 16px -8px rgb(14 12 36 / 0.5); }
+.ffl-ruled::after { content: ""; position: absolute; inset: 9% 11% 12%; background: repeating-linear-gradient(180deg, transparent 0 3.2%, rgb(18 10 143 / 0.11) 3.2% 3.5%); }
+.ffl-sheet { position: absolute; left: 0; top: 0; z-index: 2; }
+.ffl-in { position: absolute; inset: 0; display: flex; flex-direction: column; padding: var(--ffl-m); background: var(--ffl-paper); border-radius: 2px;
+  box-shadow: 0 0 0 1px rgb(14 12 36 / 0.16), 0 12px 24px -12px rgb(14 12 36 / 0.62); transition: transform 380ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 380ms; }
+.ffl-photo { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; background: var(--color-primary); }
+.ffl-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.ffl-cap { flex: none; display: grid; grid-template-columns: 1fr auto; column-gap: 8px; row-gap: 4px; align-items: baseline; padding-top: var(--ffl-m);
+  color: var(--color-ink); font-size: var(--ffl-c); line-height: 1.25; }
+.ffl-name { font-weight: 600; white-space: nowrap; }
+.ffl-code { font-size: 0.75em; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(14 12 36 / 0.64); white-space: nowrap; }
+.ffl-det { grid-column: 1 / -1; font-size: 0.875em; color: rgb(14 12 36 / 0.64); white-space: nowrap; }
+.ffl-open .ffl-sheet:hover .ffl-in { transform: translateY(-8px); box-shadow: 0 0 0 1px rgb(14 12 36 / 0.14), 0 24px 44px -16px rgb(14 12 36 / 0.7); }
+.ffl-open .ffl-sheet:hover .ffl-photo img { transform: scale(1.03); }
+.ffl-cover { position: absolute; z-index: 3; top: 0; bottom: 0; right: 0; border-radius: 2px 12px 12px 2px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--ffl-tint) 30%, transparent), transparent 9%, transparent 93%, color-mix(in srgb, var(--ffl-tint) 26%, transparent)),
+    linear-gradient(180deg, color-mix(in srgb, var(--ffl-tint) 50%, rgb(18 10 143 / 0.5)), rgb(18 10 143 / 0.9) 18%, rgb(14 12 36 / 0.95) 56%, rgb(18 10 143 / 0.9) 80%, color-mix(in srgb, var(--ffl-tint) 60%, rgb(14 12 36 / 0.7)));
+  -webkit-backdrop-filter: blur(8px) saturate(1.15); backdrop-filter: blur(8px) saturate(1.15);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ffl-tint) 62%, transparent), inset 0 0 48px color-mix(in srgb, var(--ffl-tint) 20%, transparent); }
+.ffl-cover::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background-image: var(--ffl-noise); opacity: 0.11; mix-blend-mode: overlay; pointer-events: none; }
+.ffl-sheen { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(100deg, transparent 22%, rgb(247 246 242 / var(--ffl-fl)) 50%, transparent 78%),
+    radial-gradient(60% 46% at var(--ffl-lx) var(--ffl-ly), rgb(247 246 242 / 0.24), rgb(247 246 242 / 0.06) 46%, transparent 70%); }
+/* Giriş parlaması: dosya yerine oturunca plastiğin üstünden bir kez geçer. */
+.ffl-sheen::after { content: ""; position: absolute; inset: -10% auto -10% -60%; width: 50%; transform: skewX(-16deg);
+  background: linear-gradient(90deg, transparent, rgb(247 246 242 / 0.34), transparent); opacity: 0; }
+.ffl-in-view .ffl-sheen::after { animation: ffl-sweep 1400ms cubic-bezier(0.4, 0, 0.2, 1) 600ms both; }
+.ffl-face { position: absolute; inset: 0; }
+.ffl-head { position: absolute; left: 13.5%; top: 30.5%; display: grid; row-gap: 0.9em; text-transform: uppercase; font-size: var(--ffl-s); letter-spacing: 0.3em; line-height: 1; color: rgb(247 246 242 / 0.86); }
+.ffl-title { margin: 0 0 0.25em; font-size: var(--ffl-t); font-weight: 600; letter-spacing: 0.2em; color: var(--color-paper); }
+.ffl-head p { margin: 0; }
+.ffl-foot { position: absolute; left: 13.5%; right: 8%; bottom: 4.2%; display: flex; align-items: center; justify-content: space-between; gap: 6%; }
+.ffl-foot p { margin: 0; flex: none; text-transform: uppercase; font-size: var(--ffl-s); letter-spacing: 0.3em; line-height: 1; color: rgb(247 246 242 / 0.8); }
+.ffl-mark { flex: 0 1 40%; min-width: 0; height: auto; display: block; opacity: 0.92; }
+.ffl-spine { position: absolute; z-index: 4; left: 0; top: 0; bottom: 0; border-radius: 4px 0 0 4px; pointer-events: none;
+  background: linear-gradient(90deg, rgb(247 246 242 / 0.9), rgb(180 190 250 / 0.6) 30%, rgb(236 238 252 / 0.72) 34%, rgb(140 156 250 / 0.5) 63%, rgb(226 230 252 / 0.6) 67%, rgb(61 90 254 / 0.36));
+  box-shadow: inset 1px 0 0 rgb(247 246 242 / 0.8), -12px 0 24px -12px rgb(61 90 254 / 0.4); }
+.ffl-pclip { position: absolute; left: 5.6%; overflow: visible; pointer-events: none; filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.45)); }
+.ffl-bclip { position: absolute; z-index: 9; left: 0; top: 0; overflow: visible; pointer-events: none; filter: drop-shadow(0 8px 8px rgb(0 0 0 / 0.5)); }
+.ffl-hint { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; height: 44px; display: flex; align-items: center; gap: 12px; padding: 0 16px;
+  border: 0; border-radius: 24px; background: none; cursor: pointer; color: rgb(247 246 242 / 0.72); font: inherit; font-size: 12px; font-weight: 600; line-height: 1;
+  letter-spacing: 0.2em; text-transform: uppercase; transition: color 240ms, background-color 240ms; }
+.ffl-hint:hover { color: var(--color-paper); background: rgb(247 246 242 / 0.08); }
+.ffl-hint:active { transform: scale(0.96); }
+.ffl-hint:focus-visible { outline: 2px solid var(--color-paper); outline-offset: 2px; }
+.ffl-hint i { display: block; width: 8px; height: 8px; border-radius: 50%; background: var(--ffl-tint); box-shadow: 0 0 12px var(--ffl-tint); }
+@keyframes ffl-sweep { 0% { left: -60%; opacity: 1; } 100% { left: 120%; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .ffl-rig, .ffl-in, .ffl-photo img, .ffl-hint { transition: none; }
+  .ffl-rig { transform: none; }
+  .ffl-in-view .ffl-sheen::after { animation: none; }
+  .ffl-open .ffl-sheet:hover .ffl-in { transform: none; }
+}
